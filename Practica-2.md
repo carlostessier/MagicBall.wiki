@@ -7,28 +7,45 @@
 
 # Añadiendo un OnClickListener al botón
 
-1. Añadimos al botón en el atributo onclick el método makePrediction
-1. Creamos en el fragmento un nuevo método makePrediction(View v) que será llamado al pulsar el botón
-1. El método llamará a un método estático de una clase llamada Prediction, llamado getPredictión, que devolverá una de las siguientes predicciones:
+1. Añadimos un listener al botón en el método onCreateView del fragmento
 
-* En mi opinión, sí
-* Es cierto
-* Es decididamente así
-* Probablemente
-* Buen pronóstico
-* Todo apunta a que sí
-* Sin duda
-* Sí
-* Sí - definitivamente
-* Debes confiar en ello
-* Respuesta vaga, vuelve a intentarlo
-* Pregunta en otro momento
-* Será mejor que no te lo diga ahora
-* No puedo predecirlo ahora
-* Concéntrate y vuelve a preguntar
-* No cuentes con ello
-* Mi respuesta es no
-* Mis fuentes me dicen que no
-* Las perspectiva
+```
+Button button = (Button) rootView.findViewById(R.id.button);
 
- 
+        button.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+            
+            }
+        });
+```
+
+1. El método llamará a un método estático de una clase llamada Prediction, llamado getPredictión(Context), que devolverá una de las siguientes predicciones del fichero values/string
+
+```
+<string-array name="predictions">
+        <item>En mi opinión</item>
+        <item>sí</item>
+        <item>Es cierto</item>
+        <item>Es decididamente así</item>
+        <item>Probablemente</item>
+        <item>Buen pronóstico</item>
+        <item>Todo apunta a que sí</item>
+        <item>Sin duda</item>
+        <item>Sí</item>
+        <item>Sí - definitivamente</item>
+        <item>Debes confiar en ello</item>
+        <item>Respuesta vaga, vuelve a intentarlo</item>
+        <item>Pregunta en otro momento</item>
+        <item>Será mejor que no te lo diga ahora</item>
+        <item>No puedo predecirlo ahora</item>
+        <item>Concéntrate y vuelve a preguntar</item>
+        <item>No cuentes con ello</item>
+        <item>Mi respuesta es no</item>
+        <item>Mis fuentes me dicen que no</item>
+        <item>Las perspectiva</item>
+    </string-array>
+```
+
+ 1. El método utilizará la clase Random para mostrar una predicción aleatorio y obtendrá el array con la instrucción `        context.getResources().getStringArray(R.array.predictions);
+`
