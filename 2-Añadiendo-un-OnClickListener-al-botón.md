@@ -1,3 +1,5 @@
+## Layout inicial
+
 1. Movemos el TextView del fragmento al medio
 1. Borramos el contenido del TextView
 1. Cambiamos el tamaño a 32 sp.
@@ -5,13 +7,22 @@
 1. Ponemos un marginTop de 36dp
 1. Añadimos un texto que ponga "Haz tu pregunta"
 
+# Accediendo a vistas desde el código
 
-# Añadiendo un OnClickListener al botón
+Ahora necesitamos acceder a las views en el layout del fragmento desde el código para manipularlas. De esta forma al tocar el botón mostrará una respuesta en la etiqueta del textview.
 
-1. Añadimos un listener al botón en el método onCreateView del fragmento
+1. Declara una miembro estático de tipo TextView y otro de tipo Button. Android importa automáticamente las clases que necesite.
+
+1. Vamos a modificar el método onCreateView y justo antes de `return rootView;` vamos a instanciar las variables de clase que acabamos de crear, utilizaremos `rootView.findViewByID()` y la referencia. Debemos pasarle por parámetro el ID de la View que queremos, esto lo realizamos mediante la clase R que contiene todos los IDs de nuestras views, por ejemplo R.id.textView.
+findViewByID devuelve un objeto de tipo View, por lo que tendremos que hacer un casting al tipo de View que estamos instanciando.
+
+## Añadiendo un OnClickListener al botón
+
+Ahora tenemos que añadir un escuchador al botón, para que cada vez que se haga clic o se pulse se ejecute un trozo de código, en nuestro caso este código mostrará una respuesta en el TextView
+
+1. Añadimos un listener al botón en el método onCreateView del fragmento, si escribimos setOnC automáticamente AndroidStudio completará el código, si escribimos new OnC también nos completará el código.
 
 ```
-Button button = (Button) rootView.findViewById(R.id.button);
 
         button.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -20,6 +31,7 @@ Button button = (Button) rootView.findViewById(R.id.button);
             }
         });
 ```
+
 
 1. El método llamará a un método estático de una clase llamada Prediction, llamado getPredictión(Context), que devolverá una de las siguientes predicciones del fichero values/string
 
@@ -47,6 +59,9 @@ Button button = (Button) rootView.findViewById(R.id.button);
         <item>Las perspectiva</item>
     </string-array>
 ```
+## Clase Prediction
 
- 1. El método utilizará la clase Random para mostrar una predicción aleatorio y obtendrá el array con la instrucción `        context.getResources().getStringArray(R.array.predictions);
-`
+Está clase se encargará de devolver una predicción aleatoria mediante su único método String getPrediction(Context)
+
+1. El método utilizará la clase Random para mostrar una predicción aleatorio
+1. Para obtener el array utilizaremos la instrucción `context.getResources().getStringArray(R.array.predictions);`
