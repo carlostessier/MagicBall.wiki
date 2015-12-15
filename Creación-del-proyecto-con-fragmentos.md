@@ -48,4 +48,16 @@ Después modifica el layout de la actividad activity_main para que muestre el fr
 
 ```
 
+Ahora modificamos el fragmento y en el método onCreateView lo dejamos de la siguiente manera:
+
+```
+@Override
+        public View onCreateView(LayoutInflater inflater, ViewGroup container,
+                                 Bundle savedInstanceState) {
+
+            View rootView = inflater.inflate(R.layout.fragment_main, container, false); 
+
+            return rootView;
+        }
+```
 Por último eliminamos la siguiente línea del layout del framento: ``tools:showIn="@layout/activity_main"`` y borramos el layout content_main.
