@@ -34,7 +34,7 @@ Abrimos la actividad y dejamos solo el método onCreate que quedará así
 ```
 
 
-Por último modifica el layout de la actividad activity_main para que muestre el fragmento :
+Después modifica el layout de la actividad activity_main para que muestre el fragmento :
 
 ```
 
@@ -46,3 +46,6 @@ Por último modifica el layout de la actividad activity_main para que muestre el
 
 </FrameLayout>
 
+```
+
+Por último eliminamos la siguiente línea del layout del framento: ``tools:showIn="@layout/activity_main"`` y borramos el layout content_main.
