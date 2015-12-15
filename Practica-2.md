@@ -2,6 +2,7 @@
 1. Borramos el contenido del TextView
 1. Cambiamos el tamaño a 32 sp.
 1. Añadimos un botón debajo del TextView que ocupe todo el ancho de la pantalla
+1. Ponemos un marginTop de 36dp
 1. Añadimos un texto que ponga "Haz tu pregunta"
 
 
